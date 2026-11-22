@@ -545,3 +545,6 @@ brew "tree-sitter"
 brew "fclones"
 # Browse and analyze AI coding assistant history offline
 cask "jhlee0409/tap/omnilogue"
+tap "plannotator/tap", trusted: true
+# Annotate Markdown in the terminal and send the review to your agent
+brew "plannotator/tap/plannotator-tui", trusted: true
