@@ -2,10 +2,11 @@
 
 local function load_colors()
   local colors = {}
-  local home = os.getenv("HOME")
-  -- local active_folder = home .. "/github/dotfiles-latest/colorscheme/active"
-  -- local active_file = active_folder .. "/active-colorscheme.sh"
-  local active_file = home .. "/dotfiles/active-colorscheme.sh"
+  -- The repo location differs per machine (~/dotfiles, ~/git/dotfiles).
+  -- The real path of the nvim config dir is <repo>/.config/lazy-nvim, so the repo root is two levels up.
+  local config_dir = vim.fn.stdpath("config")
+  local repo_root = vim.fn.fnamemodify(vim.uv.fs_realpath(config_dir) or config_dir, ":h:h")
+  local active_file = repo_root .. "/active-colorscheme.sh"
 
   -- Check if the active colorscheme file exists
   local file = io.open(active_file, "r")
