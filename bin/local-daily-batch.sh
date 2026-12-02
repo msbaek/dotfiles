@@ -24,8 +24,8 @@
 # was asleep or on battery runs at the first tick after it is awake and on AC power.
 # A step that fails is not retried automatically; use status and retry.
 #
-# Lid closed: launchd cannot wake a sleeping Mac. Pair the agent with a scheduled wake:
-#   sudo pmset repeat wakeorpoweron MTWRFSU 04:00:00
+# Lid closed or on battery: nothing runs; the batch waits for the next tick on AC power.
+# No step needs a fixed time of day, so no scheduled wake (pmset repeat) is configured.
 set -uo pipefail
 
 # LaunchAgent runs with a minimal PATH.
@@ -49,8 +49,9 @@ STEPS=(vis-reindex brew-upgrade brew-cleanup claude-upgrade cc-restart-stale env
 # Sets STEP_LIMIT and STEP_CMD for a step name; returns 1 for an unknown name.
 step_def() {
   case "$1" in
-    # The Sunday full reindex takes hours; the script holds its own lock.
-    vis-reindex)          STEP_LIMIT=8h;  STEP_CMD=("$HOME/git/vault-intelligence/scripts/vis-nightly-reindex.sh") ;;
+    # Incremental only: the Sunday full rebuild takes hours and would keep a laptop awake.
+    # Run a full rebuild by hand when needed: VIS_REINDEX_MODE=full vis-nightly-reindex.sh
+    vis-reindex)          STEP_LIMIT=60m; STEP_CMD=(env VIS_REINDEX_MODE=incremental "$HOME/git/vault-intelligence/scripts/vis-nightly-reindex.sh") ;;
     brew-upgrade)         STEP_LIMIT=60m; STEP_CMD=(brew upgrade) ;;
     brew-cleanup)         STEP_LIMIT=10m; STEP_CMD=(brew cleanup) ;;
     claude-upgrade)       STEP_LIMIT=10m; STEP_CMD=(claude upgrade) ;;
@@ -190,7 +191,6 @@ show_status() {
   echo "power          : $(pmset -g batt | head -1)"
   echo "auto run       : $([[ -z "$reason" ]] && echo "due at the next tick" || echo "not due ($reason)")"
   echo "agent          : $(launchctl list | grep "$AGENT_LABEL" || echo "not loaded")"
-  echo "scheduled wake : $(pmset -g sched | grep -i 'wakepoweron\|wakeorpoweron' | tr -s ' ' || true)"
   echo "log            : $LOG_FILE"
 }
 
@@ -268,7 +268,6 @@ EOF
     launchctl bootout "gui/$(id -u)/$AGENT_LABEL" >/dev/null 2>&1 || true
     launchctl bootstrap "gui/$(id -u)" "$AGENT_PLIST"
     echo "local-daily-batch: agent installed ($AGENT_PLIST)"
-    echo "lid-closed runs also need: sudo pmset repeat wakeorpoweron MTWRFSU 04:00:00"
     ;;
   uninstall-agent)
     launchctl bootout "gui/$(id -u)/$AGENT_LABEL" >/dev/null 2>&1 || true
