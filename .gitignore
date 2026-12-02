@@ -133,3 +133,14 @@ node_modules/
 # recall skill generated artifacts
 .agents/skills/recall/output/
 .superpowers/
+
+# ======================
+# ~/.config runtime state (present in the repo only when ~/.config is a folded symlink)
+# ======================
+# herdr: track config.toml only. session-history.json holds terminal scrollback.
+.config/herdr/*
+!.config/herdr/config.toml
+# gh: account and host state
+.config/gh/
+# machine-local symlink to .config/lazy-nvim
+.config/nvim
