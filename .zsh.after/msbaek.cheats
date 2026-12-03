@@ -16,6 +16,11 @@ a	pid-by-port	지정 포트 점유 프로세스 (인자 필요)
 a	find_wifi_pwd	키체인에서 WiFi 비밀번호 찾기
 a	gs	git status
 a	cc-rename	프로젝트 폴더 rename 시 Claude Code 세션/히스토리 함께 이관 (mv+projects/+history.jsonl, idempotent)	claude
+a	brewu	brew upgrade 후 brew cleanup
+a	fdm	fd 검색 (hidden·gitignore 대상 파일 포함)
+a	rgm	rg 검색 (hidden·gitignore 대상 파일 포함)
+a	greset	작업 트리를 HEAD로 되돌림 — 미커밋 변경 전부 삭제 (git add . + reset --hard)	git
+a	lg	lazygit 실행	git
 
 # ─── Functions ───
 f	gpager	git pager hunk↔delta 런타임 토글 (ddiff/dshow=1회 delta)	git
@@ -44,6 +49,8 @@ f	git-buggy-files	fix/bug 키워드 커밋 자주 수정된 상위 20 파일
 f	git-timeline	월별 커밋 수 추세
 f	git-hotfixes	최근 1년 revert/hotfix/emergency
 f	mshelp	cheats fzf 검색 (Enter=커맨드라인 붙여넣기)
+f	y	yazi 파일 관리자 실행, 종료 시 마지막으로 본 디렉토리로 cd	nav
+f	update-node-lts	fnm으로 Node.js 최신 LTS 설치 후 기본 버전으로 지정
 
 # ─── Local LLM ───
 a	llm-hw	하드웨어 등급 감지 (CPU/RAM/GPU/VRAM → Hardware Tier)
@@ -81,6 +88,35 @@ f	orb-usage	OrbStack 디스크 실제 사용량 확인 (data.img + ~/.orbstack)	
 e	abtop	AI 코딩 에이전트 작업 관리자 (토큰·컨텍스트·rate-limit TUI)
 e	btop	시스템 리소스 모니터링 (top 대체)
 e	herdr-machine-auto.sh	herdr 원격 machine을 접속 가능 여부로 enable/disable (status: 상태만 확인)	herdr
+e	herdr-move-workspace	현재 herdr workspace를 목록에서 위/아래로 이동 (up|down)	herdr
+e	ide	현재 herdr pane 주변을 IDE 형태로 분할	herdr
+e	herdr machine list	저장된 herdr SSH machine 프로필 목록	herdr
+e	herdr machine status	herdr machine별 접속 상태·오류 확인	herdr
+e	herdr plugin list	설치된 herdr plugin 목록	herdr
+e	gh auth status	GitHub CLI 로그인 계정·인증 상태 확인
+e	caffeinate -i -s <cmd>	명령 실행 동안 sleep 차단 (-s는 전원 연결 시에만 적용)
+
+# ─── Batch / 유지보수 스크립트 (~/bin) ───
+e	local-daily-batch.sh	맥북 기기별 daily batch (status: 단계별 결과 / retry: 실패·미실행 재실행)	batch
+e	cache-cleanup.sh	uv·npm 캐시 정리 (install-agent: 주간 LaunchAgent 등록)	disk
+e	restart-ovis.sh	Ovis 서버 stop + start + status
+e	claude-todo-cleanup.sh	종료된 Claude Code 세션의 TodoWrite 잔여 파일 정리
+e	thermal-probe.sh	발열 상태·GPU·CPU 상위 프로세스 스냅샷
+e	verify-fresh-clone.sh	dotfiles fresh clone에서 zsh 시작 오류 0건 검증
+e	wiki.sh	DokuWiki를 PHP 내장 서버로 실행 (stop: 종료)
+
+# ─── Backup ───
+e	env-snapshot.sh	설치 목록·설정을 ~/env-snapshot에 덤프 (Brewfile·npm·uv·앱 목록)	backup
+e	full-home-backup.sh	홈 전체 하드링크 증분 백업 (--dry-run 미리보기)	backup
+e	incremental-backup.sh	홈 → /Volumes/backup 하드링크 증분 백업 (--dry-run 미리보기)	backup
+e	restore-backup	T31 full-home 백업에서 폴더를 $HOME으로 복원	backup
+e	git-push-all.sh	홈 아래 개인 git 저장소 일괄 commit & push	backup
+
+# ─── vault 검색 (vault-intelligence) ───
+e	vis	vault 시맨틱 검색 CLI (visd 실행 중이면 HTTP API 사용)	vault
+e	vis reindex	vault 증분 인덱싱 (--force: 전체 재구축)	vault
+e	visd	vis daemon 관리 (start/stop/status/restart/logs)	vault
+e	qmd-search	Claude 세션 의미 검색 (새 세션 자동 인덱싱 후 qmd query)
 
 # ─── Mole (mo) — Mac 딥클린 & 최적화 (github.com/tw93/mole) ───
 # 파괴적 명령은 --dry-run 미리보기를 짝으로 등록. name 22자 제한 주의 (mshelp cut -c1-22)
