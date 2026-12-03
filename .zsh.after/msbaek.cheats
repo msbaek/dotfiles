@@ -80,6 +80,7 @@ f	orb-usage	OrbStack 디스크 실제 사용량 확인 (data.img + ~/.orbstack)	
 # 자주 쓰는 외부 명령. 여기에 자유롭게 추가. multi-word name 가능 (예: "mo clean")
 e	abtop	AI 코딩 에이전트 작업 관리자 (토큰·컨텍스트·rate-limit TUI)
 e	btop	시스템 리소스 모니터링 (top 대체)
+e	herdr-machine-auto.sh	herdr 원격 machine을 접속 가능 여부로 enable/disable (status: 상태만 확인)	herdr
 
 # ─── Mole (mo) — Mac 딥클린 & 최적화 (github.com/tw93/mole) ───
 # 파괴적 명령은 --dry-run 미리보기를 짝으로 등록. name 22자 제한 주의 (mshelp cut -c1-22)
