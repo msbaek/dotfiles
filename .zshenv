@@ -7,3 +7,6 @@ export PATH=$HOME/.cargo/bin:$PATH
 if [[ -d /opt/homebrew/bin && ":$PATH:" != *":/opt/homebrew/bin:"* ]]; then
   export PATH=/opt/homebrew/bin:/opt/homebrew/sbin:$PATH
 fi
+
+# Ovis (herdr client): disable anonymous usage counts
+export OVIS_TELEMETRY=0
