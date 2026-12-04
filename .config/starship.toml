@@ -20,6 +20,10 @@ ssh_only = false
 format = "[$hostname]($style) "
 style = "bold green"
 
+# Work MacBook: show a short name without changing the system hostname
+[hostname.aliases]
+"mikael-1-L" = "mikael-1"
+
 [directory]
 truncation_length = 3
 truncate_to_repo = true
