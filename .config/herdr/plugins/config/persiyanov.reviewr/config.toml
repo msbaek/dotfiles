@@ -1,0 +1,3 @@
+# Match herdr chrome ([theme] name = "one-light" in ../../../config.toml).
+# Default "catppuccin" is a dark theme: dim file list and dark diff background on the light terminal.
+theme = "one-light"
