@@ -1,6 +1,7 @@
 AeroSpace.app
 Alacritty.app
 Alfred 5.app
+Alfred 6.app
 AppCleaner.app
 Arc.app
 Asphalt8.app
@@ -85,6 +86,7 @@ Things3.app
 ThingsMacSandboxHelper.app
 Timeline 3D.app
 Twitter.app
+uTorrent Neo.app
 uTorrent Web.app
 Visual Studio Code.app
 VLC.app

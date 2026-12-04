@@ -548,3 +548,9 @@ cask "jhlee0409/tap/omnilogue"
 tap "plannotator/tap", trusted: true
 # Annotate Markdown in the terminal and send the review to your agent
 brew "plannotator/tap/plannotator-tui", trusted: true
+uv "awslabs-aws-documentation-mcp-server"
+uv "awslabs-mysql-mcp-server"
+uv "mcp-obsidian"
+uv "mcp-server-fetch"
+uv "mcp-server-git"
+uv "things-mcp"
