@@ -87,7 +87,6 @@ f	orb-usage	OrbStack 디스크 실제 사용량 확인 (data.img + ~/.orbstack)	
 # 자주 쓰는 외부 명령. 여기에 자유롭게 추가. multi-word name 가능 (예: "mo clean")
 e	abtop	AI 코딩 에이전트 작업 관리자 (토큰·컨텍스트·rate-limit TUI)
 e	btop	시스템 리소스 모니터링 (top 대체)
-e	herdr-machine-auto.sh	herdr 원격 machine을 접속 가능 여부로 enable/disable (status: 상태만 확인)	herdr
 e	herdr-move-workspace	현재 herdr workspace를 목록에서 위/아래로 이동 (up|down)	herdr
 e	ide	현재 herdr pane 주변을 IDE 형태로 분할	herdr
 e	herdr machine list	저장된 herdr SSH machine 프로필 목록	herdr
