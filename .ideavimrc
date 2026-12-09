@@ -21,6 +21,9 @@ set commentary
 """ The Leader Key
 let mapleader=" "
 
+nmap s <Action>(flash.search)
+xmap s <Action>(flash.search)
+
 inoremap jk <ESC>
 nnoremap \e :e ~/.ideavimrc<CR>
 nnoremap \r :action IdeaVim.ReloadVimRc.reload<CR>
