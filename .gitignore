@@ -140,6 +140,12 @@ node_modules/
 # herdr: track config.toml only. session-history.json holds terminal scrollback.
 .config/herdr/*
 !.config/herdr/config.toml
+# reviewr plugin config (theme). Other plugin state stays untracked.
+!.config/herdr/plugins/
+.config/herdr/plugins/*
+!.config/herdr/plugins/config/
+.config/herdr/plugins/config/*
+!.config/herdr/plugins/config/persiyanov.reviewr/
 # gh: account and host state
 .config/gh/
 # machine-local symlink to .config/lazy-nvim

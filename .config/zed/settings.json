@@ -1,4 +1,9 @@
 {
+  "agent_servers": {
+    "claude-acp": {
+      "type": "registry"
+    }
+  },
   "project_panel": {
     "dock": "left"
   },
@@ -16,8 +21,8 @@
   "git_panel": {
     "dock": "left"
   },
-  "theme": "Dracula Light (Alucard)",
-  "base_keymap": "VSCode",
+  "theme": "One Light",
+  "base_keymap": "Zed",
   "buffer_font_family": "BerkeleyMono Nerd Font",
   "buffer_font_size": 15,
   "vim_mode": true,
